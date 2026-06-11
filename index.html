@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ignite Bible College & Research Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#071528;--navy-dark:#020812;--navy-light:#10254A;
+  --maroon:#6B1A1A;--maroon-dark:#3E0A0A;--maroon-mid:#5A1515;
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-pale:#F5E9C8;--gold-faint:#FAF4E4;
+  --cream:#FDF6E9;--cream-dark:#F0E3C4;
+  --text-dark:#1E0E06;--text-mid:#5A3A1A;--text-muted:#8A6A4A;
+  --white:#FFFFFF;
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Open Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ═══════════════ NAV ═══════════════ */
+
+#navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    width:100%;
+    z-index:1000;
+
+    height:var(--nav-h);
+
+    background:rgba(7,21,40,.96);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(201,168,76,.25);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 clamp(1rem,5vw,4rem);
+
+    transition:box-shadow .4s;
+
+    overflow:hidden;
+}
+
+#navbar.scrolled{
+    box-shadow:0 4px 30px rgba(0,0,0,.5);
+}
+
+.nav-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+}
+
+.nav-logo-img{
+    height:58px;
+    width:auto;
+    object-fit:contain;
+    filter:brightness(1.1);
+}
+
+.nav-logo-text{
+    font-family:'Cinzel',serif;
+    color:var(--white);
+    font-size:1.35rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    line-height:1.2;
+}
+
+.nav-logo-sub{
+    display:block;
+    font-size:.85rem;
+    color:rgba(201,168,76,.75);
+    letter-spacing:.12em;
+    font-weight:500;
+}
+
+.nav-links{
+    display:flex;
+    gap:2.2rem;
+    list-style:none;
+}
+
+.nav-links a{
+    color:rgba(232,201,122,.85);
+    text-decoration:none;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-weight:600;
+    position:relative;
+    padding-bottom:3px;
+    transition:color .2s;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:0;
+    height:1.5px;
+    background:var(--gold);
+    transition:width .35s cubic-bezier(.25,.46,.45,.94);
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.lang-wrap{
+    display:flex;
+    gap:6px;
+}
+
+.lang-btn{
+    background:transparent;
+    border:1px solid rgba(201,168,76,.4);
+    color:rgba(232,201,122,.7);
+    font-size:.68rem;
+    letter-spacing:.06em;
+    padding:4px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:'Open Sans',sans-serif;
+}
+
+.lang-btn.active,
+.lang-btn:hover{
+    background:var(--gold);
+    color:var(--maroon-dark);
+    border-color:var(--gold);
+}
+
+.ham{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:6px;
+}
+
+.ham span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:var(--gold);
+    border-radius:2px;
+    transition:.3s;
+}
+
+.ham.open span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+}
+
+.ham.open span:nth-child(2){
+    opacity:0;
+}
+
+.ham.open span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+}
+
+.mob-menu{
+    display:none;
+    position:fixed;
+    top:var(--nav-h);
+    left:0;
+    right:0;
+    width:100%;
+
+    background:rgba(2,8,18,.98);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    padding:1.5rem clamp(1rem,5vw,4rem);
+
+    flex-direction:column;
+    gap:1.2rem;
+
+    border-bottom:1px solid rgba(201,168,76,.2);
+
+    z-index:999;
+
+    transform:translateY(-10px);
+    opacity:0;
+    pointer-events:none;
+
+    transition:.3s;
+
+    overflow-y:auto;
+}
+
+.mob-menu.open{
+    display:flex;
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
+}
+
+.mob-menu a{
+    color:rgba(232,201,122,.85);
+    text-decoration:none;
+    font-size:.9rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:.5rem 0;
+    border-bottom:1px solid rgba(201,168,76,.1);
+}
+
+.mob-menu a:hover{
+    color:var(--gold);
+}
+
+/* ================= MOBILE NAV ================= */
+
+@media (max-width:700px){
+
+    #navbar{
+        padding:0 15px;
+    }
+
+    .nav-logo-text{
+        font-size:1rem;
+    }
+
+    .nav-logo-sub{
+        font-size:.7rem;
+    }
+
+    .nav-logo-img{
+        height:50px;
+    }
+
+    .nav-links,
+    .lang-wrap{
+        display:none !important;
+    }
+
+    .ham{
+        display:flex !important;
+    }
+
+    .mob-menu{
+        width:100%;
+    }
+
+}
+
+
+/* ═══════════════ HERO ═══════════════ */
+#hero{
+  min-height:100svh;
+  min-height:100dvh;
+  min-height:100vh;
+
+  background: radial-gradient(
+    ellipse at 20% 50%,
+    #10254A 0%,
+    #071528 45%,
+    #020812 100%
+);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:calc(var(--nav-h)+40px) clamp(1rem,6vw,5rem) 80px;
+}
+/* animated cross bg */
+.hero-cross-bg{
+  position:absolute;right:-5%;top:50%;transform:translateY(-50%);
+  display:none;color:rgba(201,168,76,.025);
+  pointer-events:none;font-family:serif;line-height:1;user-select:none;
+  animation:cross-breathe 8s ease-in-out infinite;
+}
+@keyframes cross-breathe{0%,100%{opacity:.025;transform:translateY(-50%) scale(1)}50%{opacity:.04;transform:translateY(-50%) scale(1.03)}}
+/* particles */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;opacity:0;
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:.9}90%{opacity:.3}
+  100%{transform:translateY(-60px) scale(1.2);opacity:0}
+}
+/* light rays */
+.rays{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ray{
+  position:absolute;bottom:0;left:50%;
+  width:2px;background:linear-gradient(to top,transparent,rgba(201,168,76,.07),transparent);
+  transform-origin:bottom center;
+  animation:ray-sweep ease-in-out infinite alternate;
+}
+@keyframes ray-sweep{0%{opacity:.3}100%{opacity:.9}}
+
+.hero-inner{text-align:center;position:relative;z-index:2;max-width:840px;width:100%}
+.hero-logo{
+  width:clamp(120px,18vw,175px);height:auto;
+  margin:0 auto 2rem;display:block;
+  animation:logo-drop 1.1s cubic-bezier(.22,1,.36,1) both;
+  filter:drop-shadow(0 0 30px rgba(201,168,76,.25));
+}
+@keyframes logo-drop{from{opacity:0;transform:scale(.55) translateY(40px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-accred{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  font-size:.68rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+
+  border:1px solid rgba(201,168,76,.35);
+  padding:5px 18px;
+  border-radius:20px;
+
+  margin-top:22px;      /* Move it down */
+  margin-bottom:0;
+
+  animation:fade-up .8s .98s both;
+}
+
+.hero-accred::before{
+  content:'✓';
+  font-weight:700;
+}
+
+
+.hero-title{
+  font-family:'Cinzel',serif;font-size:clamp(2.6rem,7vw,5rem);
+  color:var(--gold);font-weight:700;letter-spacing:.05em;line-height:1.05;
+  margin-bottom:.3rem;animation:fade-up .8s .69s both;
+}
+.hero-title em{color:var(--white);font-style:normal}
+.hero-sub{
+  font-family:'Cinzel',serif;font-size:clamp(.95rem,4.5vw,1.7rem);
+  color:rgba(232,201,122,.9);letter-spacing:.1em;margin-bottom:.5rem;
+  animation:fade-up .8s .68s both;
+}
+
+.hero-extension{
+  font-family:'Cinzel',serif;font-size:clamp(.4rem,1.4vw,1.2rem);
+  color:rgba(255, 255, 255, 0.9);letter-spacing:.1em;margin-bottom:.5rem;
+  animation:fade-up .8s .68s both;
+}
+
+.hero-loc{
+  font-size:.78rem;color:rgba(255, 255, 255, 0.4);letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:2rem;animation:fade-up .8s .78s both;
+}
+.hero-rule{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin:0 auto 1.8rem;animation:fade-up .8s .88s both;
+}
+.hero-rule-line{flex:1;max-width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.hero-rule-line.r{background:linear-gradient(to left,transparent,var(--gold))}
+.hero-rule-icon{color:var(--gold);font-size:1rem}
+.hero-verse{
+  font-family:'Lora',serif;font-style:italic;font-size:clamp(.9rem,1.8vw,1.1rem);
+  color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:2.4rem;
+  animation:fade-up .8s .95s both;
+}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fade-up .8s 1.05s both}
+.btn-gold{
+  background:var(--gold);color:var(--maroon-dark);
+  font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:15px 34px;border:2px solid var(--gold);border-radius:1px;
+  text-decoration:none;transition:all .3s;display:inline-block;
+  box-shadow:0 0 0 0 rgba(201,168,76,0);
+}
+.btn-gold:hover{background:transparent;color:var(--gold);box-shadow:0 0 24px rgba(201,168,76,.25)}
+.btn-ghost{
+  background:transparent;color:rgba(232,201,122,.85);
+  font-family:'Cinzel',serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:15px 34px;border:1px solid rgba(201,168,76,.4);border-radius:1px;
+  text-decoration:none;transition:all .3s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.06)}
+.hero-scroll{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.25);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  animation:fade-up .8s 1.4s both;
+}
+.hero-scroll-arrow{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════ REVEAL ═══════════════ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .75s ease,transform .75s ease}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .75s ease,transform .75s ease}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* ═══════════════ SECTION COMMON ═══════════════ */
+.section-wrap{padding:clamp(60px,10vw,100px) clamp(1rem,5vw,5rem)}
+.eyebrow{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;font-weight:600}
+.section-h{font-family:'Cinzel',serif;font-size:clamp(1.7rem,4vw,2.8rem);color:var(--maroon-dark);font-weight:700;line-height:1.2;margin-bottom:1rem}
+.section-h.on-dark{color:var(--gold)}
+.gold-bar{width:52px;height:2px;background:var(--gold);margin-bottom:1.6rem}
+.section-lead{font-family:'Lora',serif;font-size:1rem;color:var(--text-mid);line-height:1.85;max-width:600px}
+.section-lead.on-dark{color:rgba(255,255,255,.58)}
+
+/* ═══════════════ ABOUT ═══════════════ */
+#about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;max-width:1140px;margin:0 auto}
+.about-visual-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.about-ring-outer{
+  width:clamp(240px,30vw,320px);height:clamp(240px,30vw,320px);
+  border-radius:50%;border:2.5px solid rgba(201,168,76,.3);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  animation:slow-spin 30s linear infinite;
+}
+@keyframes slow-spin{to{transform:rotate(360deg)}}
+.about-ring-inner{
+  position:absolute;inset:16px;border-radius:50%;
+  border:1.8px dashed rgba(201,168,76,.15);
+}
+.about-logo-center{
+  width:clamp(180px,25vw,260px);
+  height:auto;
+  display:block;
+  margin:auto;
+  animation:slow-spin 30s linear infinite reverse;
+  filter:drop-shadow(0 0 20px rgba(201,168,76,.2));
+}
+
+.about-badge{
+  position:absolute;bottom:-60px;right:clamp(-10px,0px,20px);
+  background:var(--maroon-dark);border:1px solid rgba(201,168,76,.3);
+  padding:14px 18px;border-radius:2px;border-left:3px solid var(--gold);
+  font-size:.7rem;color:var(--gold-light);letter-spacing:.07em;line-height:1.6;text-align:center;
+}
+.about-badge strong{display:block;font-family:'Cinzel',serif;font-size:1rem;color:var(--gold)}
+.about-content{max-width:520px}
+.about-stats{display:flex;gap:clamp(1rem,3vw,2.5rem);margin-top:2.5rem;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-family:'Cinzel',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--maroon);font-weight:700;line-height:1}
+.stat-label{font-size:.65rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+/* ═══════════════ VERSE BANNER ═══════════════ */
+.verse-banner{
+  background:var(--white);padding:clamp(40px,6vw,70px) clamp(1rem,5vw,5rem);
+  text-align:center;position:relative;overflow:hidden;
+}
+.verse-banner::before,.verse-banner::after{
+  content:'"';position:absolute;font-family:'Cinzel',serif;font-size:clamp(8rem,20vw,200px);
+  color:rgb(255, 187, 0);line-height:1;pointer-events:none;
+}
+.verse-banner::before{top:20px;left:2%}
+.verse-banner::after{bottom:-40px;right:2%;content:'"'}
+.verse-text{
+  font-family:'Lora',serif;font-style:italic;font-size:clamp(1.1rem,2.5vw,1.55rem);
+  color:rgba(0, 0, 0, 0.88);line-height:1.8;max-width:700px;margin:0 auto .8rem;
+  position:relative;z-index:1;
+}
+.verse-ref{font-size:.75rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;position:relative;z-index:1}
+
+/* ═══════════════ COURSES ═══════════════ */
+#courses{background:var(--navy);position:relative;overflow:hidden}
+#courses::after{
+  content:'✝';position:absolute;right:-3%;top:50%;transform:translateY(-50%);
+  font-size:clamp(20vw,35vw,500px);color:rgba(255,255,255,.02);pointer-events:none;font-family:serif;
+}
+.courses-inner{max-width:1140px;margin:0 auto;position:relative;z-index:1}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.5rem;margin-top:3rem}
+.course-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);
+  padding:clamp(1.4rem,3vw,2rem);border-radius:1px;position:relative;overflow:hidden;
+  transition:transform .35s,background .35s,border-color .35s;cursor:default;
+}
+.course-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:center;transition:transform .4s;
+}
+.course-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.08);border-color:rgba(201,168,76,.4)}
+.course-card:hover::before{transform:scaleX(1)}
+.course-num{font-size:.65rem;letter-spacing:.2em;color:rgba(201,168,76,.4);margin-bottom:.5rem;font-weight:600}
+.course-deg{font-family:'Cinzel',serif;font-size:2rem;color:var(--gold);font-weight:700;margin-bottom:.2rem}
+.course-name{font-size:.95rem;color:rgba(255,255,255,.88);font-weight:600;margin-bottom:.6rem}
+.course-desc{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:1.2rem}
+.course-pill{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(201,168,76,.35);color:rgba(232,201,122,.7);padding:3px 12px;border-radius:12px}
+.courses-footer{margin-top:2.5rem;text-align:center;font-size:.78rem;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase}
+.courses-footer span{color:var(--gold);font-weight:600}
+
+#admissions{
+    background:var(--cream);
+}
+
+.adm-inner{
+    max-width:1140px;
+    margin:0 auto;
+}
+
+.adm-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:clamp(2rem,6vw,5rem);
+    align-items:start;
+    margin-top:3rem;
+}
+
+.adm-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:1.2rem;
+}
+
+.adm-item{
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+}
+
+.adm-icon{
+    width:44px;
+    height:44px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--gold-pale);
+    border:1px solid rgba(201,168,76,.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.1rem;
+}
+
+.adm-label{
+    font-size:.62rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:2px;
+    font-weight:600;
+}
+
+.adm-val{
+    font-size:.93rem;
+    font-weight:600;
+    color:var(--text-dark);
+}
+
+.adm-sub{
+    font-size:.78rem;
+    color:var(--text-muted);
+    margin-top:2px;
+    line-height:1.5;
+}
+
+.adm-open-badge{
+    display:inline-block;
+    margin-top:1.8rem;
+    background:var(--navy-light);
+    color:var(--white);
+    font-family:'Cinzel',serif;
+    font-size:.9rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    padding:14px 28px;
+    border-radius:2px;
+    border:1px solid rgba(201,168,76,.3);
+}
+
+.adm-quote{
+    border-left:3px solid var(--gold);
+    padding:1.2rem 1.5rem;
+}
+
+.adm-quote p{
+    font-family:'Lora',serif;
+    font-style:italic;
+    color:var(--text-dark);
+    font-size:.95rem;
+    line-height:1.75;
+}
+
+.adm-quote cite{
+    display:block;
+    margin-top:8px;
+    font-size:.72rem;
+    color:var(--text-muted);
+    font-style:normal;
+    letter-spacing:.08em;
+}
+
+@media(max-width:768px){
+
+    .adm-grid{
+        grid-template-columns:1fr;
+    }
+
+    .adm-item{
+        align-items:center;
+    }
+
+    .adm-open-badge{
+        width:100%;
+        text-align:center;
+    }
+
+}
+/* ═══════════════ CONTACT / FORM ═══════════════ */
+#contact{background:var(--white)}
+.contact-inner{max-width:860px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg.full{grid-column:1/-1}
+label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:600}
+input,select,textarea{
+  width:100%;padding:12px 14px;
+  border:1.5px solid var(--cream-dark);border-radius:1px;
+  font-family:'Open Sans',sans-serif;font-size:.88rem;color:var(--text-dark);
+  background:var(--cream);outline:none;transition:border-color .25s,background .25s,box-shadow .25s;
+  -webkit-appearance:none;appearance:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+textarea{resize:vertical;min-height:110px;line-height:1.6}
+.form-note{
+  font-size:.72rem;color:var(--text-muted);margin-top:.5rem;line-height:1.5;
+  background:var(--gold-faint);border:1px solid rgba(201,168,76,.3);
+  padding:.7rem 1rem;border-radius:1px;
+}
+.form-note a{color:var(--maroon);font-weight:600}
+.submit-wrap{text-align:center;margin-top:1.8rem}
+.btn-submit{
+  background:var(--navy);color:var(--white);
+  font-family:'Cinzel',serif;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:16px 44px;border:2px solid var(--navy);border-radius:2.5px;
+  cursor:pointer;transition:all .3s;display:inline-block;
+
+}
+.btn-submit:hover{background:transparent;color:var(--navy);box-shadow:0 4px 20px rgba(62,10,10,.1)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed}
+.form-success{
+  display:none;text-align:center;padding:2.5rem;
+  background:var(--gold-faint);border:1px solid rgba(201,168,76,.4);margin-top:1.5rem;
+}
+.form-success .fs-cross{font-family:'Cinzel',serif;font-size:2.5rem;color:var(--navy);margin-bottom:1rem}
+.form-success p{font-family:'Lora',serif;color:var(--maroon-dark);font-size:1rem;line-height:1.75}
+.form-error{display:none;font-size:.8rem;color:#b91c1c;margin-top:.4rem}
+
+
+/* ═══════════════ CONTACT STRIP ═══════════════ */
+.contact-strip{
+    background: var(--navy);
+    padding: 20px 5%;
+    border-top: 1px solid rgba(201,168,76,.2);
+}
+
+.cs-grid{
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.cs-item{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cs-icon{
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.cs-label{
+    font-size: 0.7rem;
+    color: rgba(255,255,255,.45);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.cs-val{
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.cs-val a{
+    color: inherit;
+    text-decoration: none;
+}
+
+.cs-val a:hover{
+    color: var(--gold);
+}
+
+/* Tablet */
+@media (max-width:900px){
+    .cs-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width:600px){
+    .cs-grid{
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{
+  background:var(--navy-dark);padding:24px clamp(1rem,5vw,5rem);text-align:center;
+  font-size:.72rem;color:rgba(255,255,255,.25);letter-spacing:.07em;
+  border-top:1px solid rgba(201,168,76,.12);line-height:1.8;
+}
+footer span{color:var(--gold)}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width:900px){
+
+    .about-grid,
+    .adm-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-content{
+        max-width:100%;
+    }
+
+    .about-visual-wrap{
+        margin-bottom:25px;
+    }
+
+    .cs-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/* Mobile */
+@media (max-width:700px){
+
+
+    .nav-logo-img{
+    height:42px;
+}
+
+.nav-logo-text{
+    display:none;
+}
+    #navbar{
+        padding:0 15px;
+    }
+
+    .nav-links,
+    .lang-wrap{
+        display:none;
+    }
+
+    .ham{
+        display:flex;
+    }
+
+    .nav-logo-img{
+        height:45px;
+    }
+
+    .nav-logo-text{
+        font-size:1rem;
+    }
+
+    .nav-logo-sub{
+        font-size:.65rem;
+    }
+
+    .hero-title{
+        font-size:3rem;
+    }
+
+    .hero-sub{
+        font-size:1.1rem;
+    }
+
+    .hero-extension{
+        font-size:.8rem;
+    }
+
+    .hero-loc{
+        font-size:.7rem;
+    }
+
+    .hero-ctas{
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+    }
+
+    .btn-gold,
+    .btn-ghost{
+        width:100%;
+        max-width:300px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-grid,
+    .adm-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-ring-outer{
+        width:180px;
+        height:180px;
+        margin:auto;
+    }
+
+    .about-logo-center{
+        width:120px;
+    }
+
+    .about-stats{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+    }
+
+    .cs-grid{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    footer{
+        text-align:center;
+    }
+
+}
+
+/* Small Phones */
+@media (max-width:480px){
+
+    html{
+        font-size:15px;
+    }
+
+    .hero-title{
+        font-size:2.4rem;
+    }
+
+}
+
+/* Very Small Phones */
+@media (max-width:360px){
+
+    html{
+        font-size:14px;
+    }
+
+}
+
+/* Disable Hover on Touch */
+@media (hover:none){
+
+    .course-card:hover,
+    .btn-gold:hover,
+    .btn-ghost:hover,
+    .btn-submit:hover{
+        transform:none;
+    }
+
+}
+
+/* Reveal Animation */
+@media (max-width:768px){
+
+    .reveal,
+    .reveal-left,
+    .reveal-right{
+        opacity:1 !important;
+        transform:none !important;
+    }
+
+}
+
+#hero,
+#about,
+#courses,
+#admissions,
+#contact{
+    scroll-margin-top:80px;
+}
+
+
+</style>
+</head>
+
+<body>
+  
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+
+    <img
+      src="ignite-logo2.png"
+      class="nav-logo-img"
+      alt="Ignite Bible College Logo">
+
+    <div class="nav-logo-text">
+      IGNITE
+      <span class="nav-logo-sub">Bible College</span>
+    </div>
+
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-en="About" data-te="గురించి">About</a></li>
+    <li><a href="#courses" data-en="Courses" data-te="కోర్సులు">Courses</a></li>
+    <li><a href="#admissions" data-en="Admissions" data-te="ప్రవేశాలు">Admissions</a></li>
+    <li><a href="#contact" data-en="Enquire" data-te="విచారించండి">Enquire</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('te')">తె</button>
+    </div>
+
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="setTimeout(closeMenu,100)" data-en="About" data-te="గురించి">About</a>
+  <a href="#courses" onclick="setTimeout(closeMenu,100)" data-en="Courses" data-te="కోర్సులు">Courses</a>
+  <a href="#admissions" onclick="setTimeout(closeMenu,100)" data-en="Admissions" data-te="ప్రవేశాలు">Admissions</a>
+  <a href="#contact" onclick="setTimeout(closeMenu,100)" data-en="Enquire" data-te="విచారించండి">Enquire</a>
+  <div style="display:flex;gap:8px;padding-top:.5rem">
+    <button class="lang-btn active" onclick="setLang('en');closeMenu()">EN</button>
+    <button class="lang-btn" onclick="setLang('te');closeMenu()">తె</button>
+  </div>
+</div>
+
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="particles" id="particles"></div>
+  <div class="rays" id="rays"></div>
+  <div class="hero-cross-bg">✝</div>
+
+  <div class="hero-inner">
+
+    <!-- New Logo -->
+
+    <h1 class="hero-title">
+      <em data-en="IGNITE" data-te="ఇగ్నైట్">IGNITE</em>
+    </h1>
+
+    <p class="hero-sub"
+      data-en="Bible College & Research Center"
+      data-te="బైబిల్ కళాశాల & పరిశోధన కేంద్రం">
+      Bible College &amp; Research Center
+    </p>
+
+    <p class="hero-extension" 
+    data-en="An extension of Ignite Universal Ministries" 
+    data-te="ఇగ్నైట్ యూనివర్సల్ మినిస్ట్రీస్ యొక్క విస్తరణ">
+    An extension of Ignite Universal Ministries 
+    </p>
+    
+    <p class="hero-loc"
+      data-en="Tenali · Andhra Pradesh · Online & Offline"
+      data-te="తెనాలి · ఆంధ్రప్రదేశ్ · ఆన్‌లైన్ & ఆఫ్‌లైన్">
+      Tenali · Andhra Pradesh · Online &amp; Offline
+    </p>
+
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-icon">✝</div>
+      <div class="hero-rule-line r"></div>
+    </div>
+
+
+    <p class="hero-verse"
+      data-en='"Study to show yourself approved to God, a worker who does not need to be ashamed."'
+      data-te='"దేవునికి అనుమోదింపబడిన పనివానివిగా, సిగ్గుపడవలసిన పని లేని వానివిగా నిన్ను నీవు చూపుకో."'>
+      "Study to show yourself approved to God, a worker who does not need to be ashamed."
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#admissions"
+         class="btn-gold"
+         data-en="Admissions Open — Aug 2026"
+         data-te="ప్రవేశాలు తెరిచి ఉన్నాయి — ఆగ 2026">
+         Admissions Open — Aug 2026
+      </a>
+
+      <a href="#contact"
+         class="btn-ghost"
+         data-en="Enquire Now"
+         data-te="ఇప్పుడు విచారించండి">
+         Enquire Now
+      </a>
+    </div>
+
+        <div class="hero-accred"
+      data-en="Accredited by NATA · Bangalore India"
+      data-te="NATA చేత గుర్తింపు · బెంగళూరు ఇండియా">
+      Accredited by NATA · Bangalore India
+    </div>
+
+  </div>
+
+  <div class="hero-scroll">
+    <span data-en="Explore" data-te="అన్వేషించండి">Explore</span>
+    <span class="hero-scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+
+      <div class="about-visual-wrap reveal-left">
+        <div class="about-ring-outer">
+
+          <div class="about-ring-inner"></div>
+
+          <!-- New Logo -->
+          <img
+            src="ignite-logo.png"
+            class="about-logo-center"
+            alt="Ignite Bible College Logo">
+
+        </div>
+
+      </div>
+
+      <div class="about-content reveal-right" style="transition-delay:.1s">
+
+        <div class="eyebrow"
+             data-en="Who We Are"
+             data-te="మేము ఎవరు">
+          Who We Are
+        </div>
+
+        <h2 class="section-h"
+            data-en="Rooted in Scripture,<br>Rising in Purpose"
+            data-te="లేఖనాల్లో వేళ్ళూనుకొని,<br>ఉద్దేశ్యంతో ఉన్నతమవుతున్నాం">
+          Rooted in Scripture,<br>Rising in Purpose
+        </h2>
+
+        <div class="gold-bar"></div>
+
+        <p class="section-lead"
+           data-en="Ignite Bible College & Research Center is a Christ-centred institution committed to raising godly leaders, theologians, and missionaries for the 21st century. An extension of Ignite Universal Ministries, we blend deep scholarship with Spirit-filled formation across online and offline pathways."
+           data-te="ఇగ్నైట్ బైబిల్ కళాశాల & పరిశోధన కేంద్రం క్రీస్తు కేంద్రంగా 21వ శతాబ్దానికి దైవభక్తి గల నాయకులను, వేదాంత పండితులను మరియు మిషనరీలను తయారుచేయడానికి అంకితమైన సంస్థ.">
+
+          Ignite Bible College &amp; Research Center is a Christ-centred institution committed to raising godly leaders, theologians, and missionaries for the 21st century. An extension of Ignite Universal Ministries, we blend deep scholarship with Spirit-filled formation across online and offline pathways.
+
+        </p>
+
+        <div class="about-stats">
+
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label"
+                 data-en="Degree Programs"
+                 data-te="డిగ్రీ ప్రోగ్రామ్‌లు">
+              Degree Programs
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-num">2</div>
+            <div class="stat-label"
+                 data-en="Study Modes"
+                 data-te="అధ్యయన విధానాలు">
+              Study Modes
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-num">Aug '2026</div>
+            <div class="stat-label"
+                 data-en="Next Intake"
+                 data-te="తదుపరి ప్రవేశం">
+              Next Intake
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ VERSE BANNER ══ -->
+<div class="verse-banner reveal">
+  <p class="verse-text" data-en='"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."' data-te='"నేను మీ విషయమై ఆలోచించు ఆలోచనలు నాకు తెలుసు — మీకు భవిష్యత్తూ నిరీక్షణయూ కలుగజేయుటకు శుభమును కలుగజేయు ఆలోచనలే."'>
+    "For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."
+  </p>
+  <div class="verse-ref">— Jeremiah 29:11</div>
+</div>
+
+<!-- ══ COURSES ══ -->
+<section id="courses">
+  <div class="section-wrap">
+    <div class="courses-inner">
+      <div class="reveal">
+        <div class="eyebrow" data-en="Academics" data-te="విద్య">Academics</div>
+        <h2 class="section-h on-dark" data-en="Courses Offered" data-te="అందించే కోర్సులు">Courses Offered</h2>
+        <div class="gold-bar"></div>
+        <p class="section-lead on-dark" data-en="All programmes follow the Rapid Module System — focused, flexible, and deeply formative." data-te="అన్ని కార్యక్రమాలు రాపిడ్ మాడ్యూల్ సిస్టమ్‌ని అనుసరిస్తాయి — కేంద్రీకృత, అనువైన మరియు మార్పు తెచ్చే.">
+          All programmes follow the Rapid Module System — focused, flexible, and deeply formative.
+        </p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card reveal" style="transition-delay:.1s">
+          <div class="course-num">01</div>
+          <div class="course-deg">B.Tech</div>
+          <div class="course-name" data-en="Bachelor of Theology" data-te="బ్యాచిలర్ ఆఫ్ థియాలజీ">Bachelor of Theology</div>
+          <div class="course-desc" data-en="Foundation-level theological education covering scripture, church history, Christian ministry, and missiology." data-te="లేఖనాలు, చర్చి చరిత్ర, క్రైస్తవ పరిచర్య మరియు మిషన్ శాస్త్రంపై పునాది స్థాయి వేదాంత విద్య.">Foundation-level theological education covering scripture, church history, Christian ministry, and missiology.</div>
+          <span class="course-pill" data-en="Undergraduate" data-te="అండర్‌గ్రాడ్యుయేట్">Undergraduate</span>
+        </div>
+        <div class="course-card reveal" style="transition-delay:.2s">
+          <div class="course-num">02</div>
+          <div class="course-deg">M.Div</div>
+          <div class="course-name" data-en="Master of Divinity" data-te="మాస్టర్ ఆఫ్ డివినిటీ">Master of Divinity</div>
+          <div class="course-desc" data-en="Advanced pastoral and ministry training for church leadership, counselling, and Christian service in diverse contexts." data-te="వైవిధ్యమైన సందర్భాలలో చర్చి నాయకత్వం, కౌన్సెలింగ్ మరియు క్రైస్తవ సేవ కోసం అధునాతన పాస్టరల్ శిక్షణ.">Advanced pastoral and ministry training for church leadership, counselling, and Christian service in diverse contexts.</div>
+          <span class="course-pill" data-en="Postgraduate" data-te="పోస్ట్‌గ్రాడ్యుయేట్">Postgraduate</span>
+        </div>
+        <div class="course-card reveal" style="transition-delay:.3s">
+          <div class="course-num">03</div>
+          <div class="course-deg">M.Tech</div>
+          <div class="course-name" data-en="Master of Theology" data-te="మాస్టర్ ఆఫ్ థియాలజీ">Master of Theology</div>
+          <div class="course-desc" data-en="Research-intensive programme for in-depth theological scholarship, academic writing, and ministry in higher education." data-te="లోతైన వేదాంత పరిశోధన, విద్యా రచన మరియు ఉన్నత విద్యలో పరిచర్య కోసం పరిశోధన ఆధారిత కార్యక్రమం.">Research-intensive programme for in-depth theological scholarship, academic writing, and ministry in higher education.</div>
+          <span class="course-pill" data-en="Postgraduate" data-te="పోస్ట్‌గ్రాడ్యుయేట్">Postgraduate</span>
+        </div>
+      </div>
+      <div class="courses-footer reveal" style="transition-delay:.4s">
+        <span data-en="All courses:" data-te="అన్ని కోర్సులు:">All courses:</span>
+        <span> Online &amp; Offline</span> &nbsp;·&nbsp;
+        <span data-en="Rapid Module System" data-te="రాపిడ్ మాడ్యూల్ సిస్టమ్">Rapid Module System</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ADMISSIONS ══ -->
+<section id="admissions">
+  <div class="section-wrap">
+    <div class="adm-inner">
+      <div class="reveal">
+        <div class="eyebrow" data-en="Admissions" data-te="ప్రవేశాలు">Admissions</div>
+        <h2 class="section-h" data-en="Join the August 2026 Cohort" data-te="ఆగస్టు 2026 బ్యాచ్‌లో చేరండి">Join the August 2026 Cohort</h2>
+        <div class="gold-bar"></div>
+      </div>
+      <div class="adm-grid">
+        <div class="reveal-left" style="transition-delay:.1s">
+          <ul class="adm-list">
+            <li class="adm-item">
+              <div class="adm-icon">📅</div>
+              <div>
+                <div class="adm-label" data-en="Start Date" data-te="ప్రారంభ తేదీ">Start Date</div>
+                <div class="adm-val" data-en="August 2026" data-te="ఆగస్టు 2026">August 2026</div>
+                <div class="adm-sub" data-en="Administration commences August 2026" data-te="నిర్వహణ ఆగస్టు 2026 నుండి ప్రారంభమవుతుంది">Administration commences August 2026</div>
+              </div>
+            </li>
+            <li class="adm-item">
+              <div class="adm-icon">🌐</div>
+              <div>
+                <div class="adm-label" data-en="Mode" data-te="విధానం">Mode</div>
+                <div class="adm-val" data-en="Online & Offline" data-te="ఆన్‌లైన్ & ఆఫ్‌లైన్">Online &amp; Offline</div>
+                <div class="adm-sub" data-en="Flexible learning to suit your calling" data-te="మీ పిలుపుకు అనువైన సౌకర్యవంతమైన అభ్యాసం">Flexible learning to suit your calling</div>
+              </div>
+            </li>
+            <li class="adm-item">
+              <div class="adm-icon">⚡</div>
+              <div>
+                <div class="adm-label" data-en="System" data-te="వ్యవస్థ">System</div>
+                <div class="adm-val" data-en="Rapid Module System" data-te="రాపిడ్ మాడ్యూల్ సిస్టమ్">Rapid Module System</div>
+                <div class="adm-sub" data-en="Focused, intensive, and transformative" data-te="కేంద్రీకృత, ఇంటెన్సివ్ మరియు పరివర్తనాత్మక">Focused, intensive, and transformative</div>
+              </div>
+            </li>
+            <li class="adm-item">
+              <div class="adm-icon">🏅</div>
+              <div>
+                <div class="adm-label" data-en="Accreditation" data-te="గుర్తింపు">Accreditation</div>
+                <div class="adm-val" data-en="NATA, Bangalore India" data-te="NATA, బెంగళూరు ఇండియా">NATA, Bangalore India</div>
+                <div class="adm-sub" data-en="Nationally recognised theological accreditation body" data-te="జాతీయంగా గుర్తింపు పొందిన వేదాంత సంస్థ">Nationally recognised theological accreditation body</div>
+              </div>
+            </li>
+          </ul>
+          <div class="adm-open-badge" data-en="🔥 Admissions Open — August 2026" data-te="🔥 ప్రవేశాలు తెరిచి ఉన్నాయి — ఆగస్టు 2026">🔥 Admissions Open — August 2026</div>
+        </div>
+        <div class="reveal-right" style="transition-delay:.15s">
+          <p class="section-lead" style="margin-bottom:1.5rem" data-en="Whether you feel called to pastoral ministry, cross-cultural mission, or theological research, our programmes equip you with the Word, the Spirit, and the wisdom to serve faithfully and effectively." data-te="మీరు పాస్టరల్ పరిచర్య, క్రాస్-కల్చరల్ మిషన్, లేదా వేదాంత పరిశోధనకు పిలవబడినా, మా కార్యక్రమాలు మిమ్మల్ని వాక్యంతో, ఆత్మతో మరియు జ్ఞానంతో విశ్వసనీయంగా సేవ చేయడానికి సన్నద్ధం చేస్తాయి.">
+            Whether you feel called to pastoral ministry, cross-cultural mission, or theological research, our programmes equip you with the Word, the Spirit, and the wisdom to serve faithfully and effectively.
+          </p>
+          <div class="adm-quote">
+            <p data-en='"I can do all things through Christ who strengthens me."' data-te='"నన్ను బలపరచువాని ద్వారా నేను సమస్తమూ చేయగలను."'>"I can do all things through Christ who strengthens me."</p>
+            <cite>— Philippians 4:13</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ENQUIRY FORM ══ -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="eyebrow" data-en="Get in Touch" data-te="సంప్రదించండి">Get in Touch</div>
+        <h2 class="section-h" data-en="Apply or Enquire" data-te="దరఖాస్తు చేయండి లేదా విచారించండి">Apply or Enquire</h2>
+        <div class="gold-bar"></div>
+        <p class="section-lead" data-en="Fill in your details below. Every enquiry is sent directly to our admissions team at contact.igniteministries@gmail.com" data-te="దిగువ మీ వివరాలు నమోదు చేయండి. ప్రతి విచారణ నేరుగా contact.igniteministries@gmail.com కి పంపబడుతుంది.">
+          Fill in your details below. Every enquiry is sent directly to our admissions team at <strong>contact.igniteministries@gmail.com</strong>
+        </p>
+      </div>
+
+      <!--
+        FORMSPREE SETUP INSTRUCTIONS (one-time, 2 minutes):
+        1. Go to https://formspree.io and sign up free with contact.igniteministries@gmail.com
+        2. Create a new form → copy your unique form ID (looks like: xpzgabcd)
+        3. Replace YOUR_FORMSPREE_ID below with that ID
+        4. Done — every submission lands in your Gmail inbox automatically
+      -->
+      <form id="enquiryForm" action="https://formspree.io/f/mzdqakzd" method="POST" novalidate>
+        <div class="form-grid reveal" style="transition-delay:.1s">
+          <div class="fg">
+            <label for="f-name" data-en="Full Name *" data-te="పూర్తి పేరు *">Full Name *</label>
+            <input type="text" id="f-name" name="name" placeholder="Your full name" required/>
+            <div class="form-error" id="err-name">Please enter your name.</div>
+          </div>
+          <div class="fg">
+            <label for="f-phone" data-en="Phone Number *" data-te="ఫోన్ నంబర్ *">Phone Number *</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="+91 XXXXX XXXXX" required/>
+            <div class="form-error" id="err-phone">Please enter your phone number.</div>
+          </div>
+          <div class="fg">
+            <label for="f-email" data-en="Email Address" data-te="ఇమెయిల్ చిరునామా">Email Address</label>
+            <input type="email" id="f-email" name="email" placeholder="you@email.com"/>
+          </div>
+          <div class="fg">
+            <label for="f-course" data-en="Course of Interest *" data-te="ఆసక్తి ఉన్న కోర్సు *">Course of Interest *</label>
+            <select id="f-course" name="course" required>
+              <option value="" data-en="Select a course…" data-te="కోర్సు ఎంచుకోండి…">Select a course…</option>
+              <option value="B.Th - Bachelor of Theology" data-en="B.Th — Bachelor of Theology" data-te="B.Th — బ్యాచిలర్ ఆఫ్ థియాలజీ">B.Th — Bachelor of Theology</option>
+              <option value="M.Div - Master of Divinity" data-en="M.Div — Master of Divinity" data-te="M.Div — మాస్టర్ ఆఫ్ డివినిటీ">M.Div — Master of Divinity</option>
+              <option value="M.Th - Master of Theology" data-en="M.Th — Master of Theology" data-te="M.Th — మాస్టర్ ఆఫ్ థియాలజీ">M.Th — Master of Theology</option>
+            </select>
+            <div class="form-error" id="err-course">Please select a course.</div>
+          </div>
+          <div class="fg">
+            <label for="f-mode" data-en="Preferred Mode" data-te="ఇష్టమైన విధానం">Preferred Mode</label>
+            <select id="f-mode" name="mode">
+              <option value="" data-en="Select mode…" data-te="విధానం ఎంచుకోండి…">Select mode…</option>
+              <option value="Online" data-en="Online" data-te="ఆన్‌లైన్">Online</option>
+              <option value="Offline (Campus)" data-en="Offline (Campus)" data-te="ఆఫ్‌లైన్ (క్యాంపస్)">Offline (Campus)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="f-city" data-en="City / State" data-te="నగరం / రాష్ట్రం">City / State</label>
+            <input type="text" id="f-city" name="city" placeholder="e.g. Tenali, AP"/>
+          </div>
+          <div class="fg full">
+            <label for="f-msg" data-en="Message or Questions" data-te="సందేశం లేదా ప్రశ్నలు">Message or Questions</label>
+            <textarea id="f-msg" name="message" placeholder="Anything you'd like to share or ask…"></textarea>
+          </div>
+          <!-- hidden field to route to the right inbox -->
+          <input type="hidden" name="_replyto" value="contact.igniteministries@gmail.com"/>
+          <input type="hidden" name="_subject" value="New Enquiry — Ignite Bible College"/>
+        </div>
+        <div class="submit-wrap">
+          <button type="submit" class="btn-submit" id="submitBtn" data-en="Submit Enquiry →" data-te="విచారణ సమర్పించండి →">Submit Enquiry →</button>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="fs-cross">✝</div>
+        <p data-en="Thank you! Your enquiry has been received and sent to our team at contact.igniteministries@gmail.com. We will reach out to you soon. God bless you." data-te="ధన్యవాదాలు! మీ విచారణ అందింది మరియు contact.igniteministries@gmail.com కి పంపబడింది. మేము త్వరలో మీతో సంప్రదిస్తాము. దేవుడు మిమ్మల్ని దీవించుగాక.">
+          Thank you! Your enquiry has been received and sent to our team at <strong>contact.igniteministries@gmail.com/<strong>. We will reach out to you soon. God bless you.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT STRIP ══ -->
+<section class="contact-strip">
+    <div class="cs-grid">
+
+        <div class="cs-item">
+            <div class="cs-icon">📞</div>
+            <div class="cs-label">Phone</div>
+            <div class="cs-val">
+                +91 85000 67850<br>
+                +91 81509 93391
+            </div>
+        </div>
+
+        <div class="cs-item">
+            <div class="cs-icon">✉️</div>
+            <div class="cs-label">Email</div>
+            <div class="cs-val">
+                contact.igniteministries@gmail.com
+            </div>
+        </div>
+
+        <div class="cs-item">
+            <div class="cs-icon">🌐</div>
+            <div class="cs-label">Website</div>
+            <div class="cs-val">
+                www.igniteuniversalministries.com
+            </div>
+        </div>
+
+        <div class="cs-item">
+            <div class="cs-icon">📍</div>
+            <div class="cs-label">Location</div>
+            <div class="cs-val">
+                Tenali, Andhra Pradesh
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2026 <span>Ignite Bible College &amp; Research Center</span></p>
+  <p>· An Extension of <span>Ignite Universal Ministries</span></p>
+  <p style="margin-top:6px">Tenali, Andhra Pradesh · Accredited by NATA, Bangalore India</p>
+  <p style="margin-top:6px;font-size:.62rem;opacity:.6" data-en="Equipping lives for ministry & mission" data-te="పరిచర్య & మిషన్ కోసం జీవితాలను సన్నద్ధం చేస్తోంది">Equipping lives for ministry &amp; mission</p>
+</footer>
+
+<script>
+/* ── PARTICLES ── */
+(function(){
+  const c=document.getElementById('particles');
+  const colors=['#C9A84C','#E8C97A','#FFD000','#FF6500','#fff'];
+  for(let i=0;i<35;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const s=Math.random()*3+1;
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;background:${col};animation-duration:${Math.random()*10+6}s;animation-delay:${Math.random()*8}s`;
+    c.appendChild(p);
+  }
+})();
+
+
+
+const ham = document.getElementById("ham");
+const mobMenu = document.getElementById("mobMenu");
+
+ham.addEventListener("click", () => {
+    ham.classList.toggle("open");
+    mobMenu.classList.toggle("open");
+});
+
+function closeMenu() {
+    ham.classList.remove("open");
+    mobMenu.classList.remove("open");
+}
+
+/* ── LIGHT RAYS ── */
+(function(){
+  const r=document.getElementById('rays');
+  for(let i=0;i<8;i++){
+    const ray=document.createElement('div');
+    ray.className='ray';
+    const angle=-40+i*12;
+    const h=Math.random()*40+30;
+    ray.style.cssText=`left:${30+i*6}%;height:${h}vh;transform:rotate(${angle}deg);animation-duration:${3+i*.8}s;animation-delay:${i*.3}s`;
+    r.appendChild(ray);
+  }
+})();
+
+/* ── SCROLL NAV ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+},{ passive:true });
+
+
+
+/* ── REVEAL ON SCROLL ── */
+/* ── REVEAL ON SCROLL ── */
+
+const revEls = document.querySelectorAll(
+".reveal,.reveal-left,.reveal-right"
+);
+
+if("IntersectionObserver" in window){
+
+    const obs = new IntersectionObserver((entries)=>{
+
+        entries.forEach(entry=>{
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("visible");
+
+                obs.unobserve(entry.target);
+
+            }
+
+        });
+
+    },{
+
+        threshold:0.05
+
+    });
+
+    revEls.forEach(el=>obs.observe(el));
+
+}else{
+
+    revEls.forEach(el=>{
+
+        el.classList.add("visible");
+
+    });
+
+}
+
+/* ── LANGUAGE ── */
+let lang='en';
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.trim()===(l==='en'?'EN':'తె'));
+  });
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const v=el.getAttribute('data-'+l);
+    if(!v)return;
+    if(el.tagName==='INPUT'&&el.type!=='submit'){el.placeholder=v;return}
+    if(el.tagName==='OPTION'){el.textContent=v;return}
+    if(el.tagName==='BUTTON'){el.textContent=v;return}
+    el.innerHTML=v;
+  });
+}
+
+/* ── FORM SUBMIT ── */
+const form=document.getElementById('enquiryForm');
+const btn=document.getElementById('submitBtn');
+const success=document.getElementById('formSuccess');
+
+form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  // validation
+  let ok=true;
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const course=document.getElementById('f-course').value;
+  document.getElementById('err-name').style.display=name?'none':'block';
+  document.getElementById('err-phone').style.display=phone?'none':'block';
+  document.getElementById('err-course').style.display=course?'none':'block';
+  if(!name||!phone||!course)return;
+
+  // if Formspree not yet configured, show local success
+  if(form.action.includes('YOUR_FORMSPREE_ID')){
+    form.style.display='none';
+    success.style.display='block';
+    setLang(lang);
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent=lang==='te'?'పంపిస్తోంది…':'Sending…';
+  try{
+    const fd=new FormData(form);
+    const res=await fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+    if(res.ok){
+      form.style.display='none';
+      success.style.display='block';
+      setLang(lang);
+    } else {
+      btn.disabled=false;
+      btn.textContent=lang==='te'?'విచారణ సమర్పించండి →':'Submit Enquiry →';
+      alert(lang==='te'?'పంపడంలో లోపం. దయచేసి మళ్ళీ ప్రయత్నించండి.':'Submission error. Please try again.');
+    }
+  }catch(err){
+    btn.disabled=false;
+    btn.textContent=lang==='te'?'విచారణ సమర్పించండి →':'Submit Enquiry →';
+    alert(lang==='te'?'నెట్‌వర్క్ లోపం. దయచేసి మళ్ళీ ప్రయత్నించండి.':'Network error. Please try again.');
+  }
+});
+
+
+</script>
+
+</body>
+</html>
